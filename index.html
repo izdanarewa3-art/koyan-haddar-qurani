@@ -2,6 +2,7 @@
 <html lang="ha"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#064e3b">
+<link rel="manifest" href="manifest.json">
 <title>Koyan Haddar Alkur'ani Cikin Sauki</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
@@ -122,4 +123,5 @@ function record(){
  rec.onresult=e=>{result.innerHTML="Ka ce: <b>"+e.results[0][0].transcript+"</b><br>Ayar ita ce: <b>"+ayahs[0].clean+"</b>"};
 }
 setInterval(()=>document.querySelectorAll('a[href*="netlify"]').forEach(e=>e.remove()),500);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script></body></html>
