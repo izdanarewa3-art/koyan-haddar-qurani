@@ -1,28 +1,35 @@
 <!DOCTYPE html>
 <html lang="ha"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064e3b">
 <title>Koyan Haddar Alkur'ani Cikin Sauki</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f7f3e8;color:#123}
-header{background:#064e3b;color:#fff;text-align:center;padding:14px}
-header img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;background:#fff}
-header h1{font-size:21px;margin:8px 0 2px}header p{color:#f5d76e;margin:0}
-.hoto{width:100%;max-height:340px;object-fit:cover;display:block}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;color:#123;background:#064e3b;background-image:radial-gradient(circle at 20px 20px,#d4af3733 2px,transparent 3px),radial-gradient(circle at 60px 60px,#d4af3722 2px,transparent 3px);background-size:80px 80px}
+a[href*="netlify.com"]{display:none!important}
+header{position:relative;color:#fff;text-align:center;padding:16px;border-bottom:4px double #d4af37}
+header img{width:95px;height:95px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;background:#fff}
+header h1{font-size:22px;margin:8px 0 2px;color:#f5d76e}header p{margin:0}
+#install{position:absolute;top:14px;right:12px;background:#d4af37;color:#064e3b;border:0;padding:10px 13px;border-radius:20px;font-weight:bold}
+.hoto{width:100%;max-height:340px;object-fit:cover;display:block;border-bottom:4px double #d4af37}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
-.box{background:#fff;border:2px solid #d4af37;border-radius:18px;padding:22px 10px;text-align:center;font-size:19px;font-weight:bold;color:#064e3b;box-shadow:0 3px 8px #0002;cursor:pointer}
+.box{background:#fffdf0;border:3px double #b8860b;border-radius:18px;padding:22px 10px;text-align:center;font-size:19px;font-weight:bold;color:#064e3b;cursor:pointer}
 .box span{display:block;font-size:38px;margin-bottom:8px}
-.page{display:none;padding:14px}.back{background:#064e3b;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-size:16px}
-select,input{width:100%;padding:13px;margin:8px 0;font-size:17px;border-radius:10px;border:1px solid #999;background:#fff}
-.pepa{background:#fffdf0;border:4px double #b8860b;border-radius:12px;padding:20px 16px;margin:12px 0;font-size:30px;line-height:2.15;text-align:justify;direction:rtl}
+.page{display:none;padding:14px}.back{background:#d4af37;color:#064e3b;border:0;padding:11px 18px;border-radius:10px;font-size:16px;font-weight:bold}
+h2{color:#f5d76e}label{font-weight:bold;color:#fff}
+select,input{width:100%;padding:13px;margin:8px 0;font-size:17px;border-radius:10px;border:2px solid #d4af37;background:#fff}
+.pepa{background:#fffdf0;border:6px double #1d4ed8;outline:3px solid #93c5fd;outline-offset:-12px;border-radius:10px;padding:26px 20px;margin:12px 0;font-size:30px;line-height:2.15;text-align:justify;direction:rtl}
+.surahHead{background:#1d4ed8;color:#fff;text-align:center;border:3px double #d4af37;border-radius:10px;padding:8px;margin-bottom:14px;font-size:28px}
+.bismillah{text-align:center;font-size:32px;margin:10px 0;color:#064e3b}
 .aya{cursor:pointer}.num{color:#b8860b;font-size:20px}
-.kalma.kore{background:#22c55e;color:#fff;border-radius:6px;padding:0 3px}
-.aya.kore{background:#bbf7d0;border-radius:8px}
+.kalma.kore{background:#86efac;border-radius:6px;padding:0 3px}
 button.act{background:#16a34a;color:#fff;border:0;padding:13px 20px;border-radius:50px;font-weight:bold;font-size:18px;margin:5px}
 button.act2{background:#d4af37;color:#123;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;margin:4px}
-label{font-weight:bold;color:#064e3b}
+#result{color:#fff}
 </style></head><body>
 <div id="home">
-<header><img src="logo.png" alt="Logo"><h1>KOYAN HADDAR ALKUR'ANI</h1><p>Cikin Sauki</p></header>
+<header><button id="install" onclick="installApp()">⬇ Install</button>
+<img src="logo.png" alt="Logo"><h1>KOYAN HADDAR ALKUR'ANI</h1><p>Cikin Sauki</p></header>
 <img class="hoto" src="hoto.jpg" alt="Hoto">
 <div class="grid">
 <div class="box" onclick="openPage(1)"><span>📖</span>1. Karantawa</div>
@@ -35,76 +42,84 @@ label{font-weight:bold;color:#064e3b}
 
 <div class="page" id="page">
 <button class="back" onclick="goHome()">⬅ Komawa</button>
-<h2 id="title"></h2><div id="tools"></div><div id="list">Ana lodawa...</div>
+<h2 id="title"></h2><div id="tools"></div><div id="list"></div>
 </div>
 
 <script>
-let mode=1,ayahs=[],audio=new Audio(),timer=null,repeatLeft=0,surahNo=1;
+let mode=1,ayahs=[],audio=new Audio(),timer=null,repeatLeft=0,surahNo=1,surahName="",installPrompt=null,oneAyah=false;
 const titles={1:"1. Karantawa",2:"2. Sauraro da Alama",3:"3. Maimaitawa",4:"4. Gyara",5:"5. Qur'an na Pepa",6:"6. Minshawi da Yaro"};
 const malamai=[
-["Sudais","ar.abdurrahmaansudais"],["Mahir Al-Muaiqly","ar.mahermuaiqly"],
-["Husari","ar.husary"],["Alafasy","ar.alafasy"],["Minshawi","ar.minshawi"],
-["Shuraim","ar.saoodshuraym"],["Ajami","ar.ahmedajamy"],["Hani Ar-Rifai","ar.hanirifai"],
-["Abdullah Basfar","ar.abdullahbasfar"],["Ayman Swaid","ar.aymanswoaid"]];
-function openPage(m){mode=m;home.style.display="none";page.style.display="block";title.textContent=titles[m];
- let zabiMalami=(m==2||m==3)?'<label>Zabi malamin da kake so:</label><select id="malami">'+malamai.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join("")+'</select>':"";
- tools.innerHTML=zabiMalami+
- (m==5?'<label>Shafi nawa? 1 zuwa 604</label><input id="shafi" type="number" value="1" min="1" max="604" onchange="loadPage()"><button class="act2" onclick="shafiChanza(-1)">⬅ Shafin baya</button><button class="act2" onclick="shafiChanza(1)">Shafi na gaba ➡</button>':
+["Sudais","Abdurrahmaan_As-Sudais_192kbps"],["Mahir Al-Muaiqly","MaherAlMuaiqly128kbps"],
+["Husari","Husary_128kbps"],["Alafasy","Alafasy_128kbps"],["Minshawi","Minshawy_Murattal_128kbps"],
+["Shuraim","Saood_ash-Shuraym_128kbps"],["Ajami","Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net"],
+["Hani Ar-Rifai","Hani_Rifai_192kbps"],["Abdullah Basfar","Abdullah_Basfar_192kbps"],["Ayman Swaid","Ayman_Sowaid_64kbps"]];
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
+function installApp(){if(installPrompt)installPrompt.prompt();
+ else alert("Ka danna digo uku ⋮ a sama na Chrome, sannan ka danna Install app / Add to Home screen");}
+function openPage(m){mode=m;oneAyah=false;home.style.display="none";page.style.display="block";title.textContent=titles[m];
+ let zabi=(m==2||m==3)?'<label>Zabi malamin da kake so:</label><select id="malami">'+malamai.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join("")+'</select>':"";
+ tools.innerHTML=zabi+(m==5?
+ '<label>Shafi nawa? 1 zuwa 604</label><input id="shafi" type="number" value="1" min="1" max="604" onchange="loadPage()"><button class="act2" onclick="shafiChanza(-1)">⬅ Shafin baya</button><button class="act2" onclick="shafiChanza(1)">Shafi na gaba ➡</button>':
  '<select id="surah" onchange="loadSurah()"></select>'+
- (m==3?'<label>Sau nawa za a maimaita kowace aya?</label><input id="rep" type="number" value="3" min="1">':"")+
+ (m==3?'<label>Lambar ayar da kake so a maimaita maka:</label><input id="ayaNo" type="number" placeholder="Misali: 5"><button class="act" onclick="goAyah()">▶ Je ayar nan</button><label>Sau nawa za a maimaita?</label><input id="rep" type="number" value="3" min="1">':"")+
  (m==4?'<button class="act" onclick="playAyah(0)">▶ Saurari malami</button><button class="act2" onclick="record()">🎤 Ka karanta</button><p id="result"></p>':
-  m==1?"":'<button class="act" onclick="playAyah(0)">▶ Fara karantawa</button><button class="act2" onclick="audio.pause()">⏸ Tsaya</button>'));
+  m==1?"":'<button class="act" onclick="oneAyah=false;playAyah(0)">▶ Fara karantawa</button><button class="act2" onclick="audio.pause()">⏸ Tsaya</button>'));
  if(m==5)loadPage();else fillSurah();}
 function goHome(){audio.pause();clearInterval(timer);page.style.display="none";home.style.display="block"}
 async function fillSurah(){
  let d=await(await fetch("https://api.alquran.cloud/v1/surah")).json();
  surah.innerHTML=d.data.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} - ${s.name}</option>`).join("");
  loadSurah();}
+const BISM="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
 function rubutaPepa(){
- list.innerHTML='<div class="pepa">'+ayahs.map((a,i)=>{
-  let kalmomi=a.text.split(" ").map((k,j)=>`<span class="kalma" id="k${i}-${j}">${k}</span>`).join(" ");
+ let head=surahName?`<div class="surahHead">سُورَةُ ${surahName}</div>`:"";
+ let bis=(surahNo!=1&&surahNo!=9&&mode!=5)?`<div class="bismillah">${BISM}</div>`:"";
+ list.innerHTML='<div class="pepa">'+head+bis+ayahs.map((a,i)=>{
+  let text=a.text;
+  if(a.numberInSurah==1&&surahNo!=1)text=text.replace(BISM,"").trim();
+  a.clean=text;
+  let kalmomi=text.split(" ").map((k,j)=>`<span class="kalma" id="k${i}-${j}">${k}</span>`).join(" ");
   return `<span class="aya" id="a${i}" onclick="playAyah(${i})">${kalmomi} <span class="num">﴿${a.numberInSurah}﴾</span></span> `;
  }).join("")+'</div>';}
 async function loadSurah(){
- surahNo=+surah.value;list.textContent="Ana lodawa...";
+ surahNo=+surah.value;list.innerHTML='<p style="color:#fff">Ana lodawa...</p>';
  let d=await(await fetch(`https://api.alquran.cloud/v1/surah/${surahNo}/quran-uthmani`)).json();
- ayahs=d.data.ayahs;rubutaPepa();}
+ ayahs=d.data.ayahs;surahName=d.data.name.replace("سورة ","");rubutaPepa();}
 async function loadPage(){
- let p=Math.min(604,Math.max(1,+shafi.value));shafi.value=p;list.textContent="Ana lodawa...";
+ let p=Math.min(604,Math.max(1,+shafi.value));shafi.value=p;surahName="";
+ list.innerHTML='<p style="color:#fff">Ana lodawa...</p>';
  let d=await(await fetch(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`)).json();
- ayahs=d.data.ayahs;rubutaPepa();}
+ ayahs=d.data.ayahs;surahNo=ayahs[0].surah.number;rubutaPepa();}
 function shafiChanza(n){shafi.value=+shafi.value+n;loadPage()}
 function pad(n){return String(n).padStart(3,"0")}
+function goAyah(){let n=+ayaNo.value;let i=ayahs.findIndex(a=>a.numberInSurah==n);
+ if(i<0){alert("Babu aya mai lamba "+n+" a surar nan");return}
+ oneAyah=true;repeatLeft=0;playAyah(i);}
 function playAyah(i){
  if(mode==1||mode==5||i>=ayahs.length)return;
  document.querySelectorAll(".kore").forEach(e=>e.classList.remove("kore"));
- let el=document.getElementById("a"+i);el.classList.add("kore");
- el.scrollIntoView({behavior:"smooth",block:"center"});
- if(mode==6){
-   audio.src=`https://everyayah.com/data/Minshawy_Teacher_128kbps/${pad(ayahs[i].surah?ayahs[i].surah.number:surahNo)}${pad(ayahs[i].numberInSurah)}.mp3`;
- }else{
-   let ed=(mode==2||mode==3)?malami.value:"ar.alafasy";
-   audio.src=`https://cdn.islamic.network/quran/audio/128/${ed}/${ayahs[i].number}.mp3`;
- }
+ document.getElementById("a"+i).scrollIntoView({behavior:"smooth",block:"center"});
+ let folder=mode==6?"Minshawy_Teacher_128kbps":(mode==2||mode==3)?malami.value:"Alafasy_128kbps";
+ let s=ayahs[i].surah?ayahs[i].surah.number:surahNo;
+ audio.src=`https://everyayah.com/data/${folder}/${pad(s)}${pad(ayahs[i].numberInSurah)}.mp3`;
  audio.play();alamaKore(i);
  audio.onended=()=>{clearInterval(timer);
    if(mode==3){let r=+rep.value;repeatLeft=repeatLeft||r-1;
-     if(repeatLeft>0){repeatLeft--;return playAyah(i)}}
+     if(repeatLeft>0){repeatLeft--;return playAyah(i)}
+     if(oneAyah)return;}
    if(mode!=4)playAyah(i+1);};
 }
-function alamaKore(i){
- clearInterval(timer);
- let kalmomi=ayahs[i].text.split(" ");
- timer=setInterval(()=>{
-   if(!audio.duration)return;
+function alamaKore(i){clearInterval(timer);
+ let kalmomi=(ayahs[i].clean||ayahs[i].text).split(" ");
+ timer=setInterval(()=>{if(!audio.duration)return;
    let w=Math.floor(audio.currentTime/audio.duration*kalmomi.length);
    kalmomi.forEach((_,j)=>{let e=document.getElementById(`k${i}-${j}`);
-     if(e)e.classList.toggle("kore",j==w)});
- },200);}
+     if(e)e.classList.toggle("kore",j==w)});},200);}
 function record(){
  let R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!R){result.textContent="Ka yi amfani da Chrome domin gyara da murya.";return}
- let rec=new R();rec.lang="ar-SA";result.textContent="Ana sauraronka, ka karanta ayar farko...";rec.start();
- rec.onresult=e=>{result.innerHTML="Ka ce: <b>"+e.results[0][0].transcript+"</b><br>Ayar ita ce: <b>"+ayahs[0].text+"</b>"};
+ let rec=new R();rec.lang="ar-SA";result.textContent="Ana sauraronka...";rec.start();
+ rec.onresult=e=>{result.innerHTML="Ka ce: <b>"+e.results[0][0].transcript+"</b><br>Ayar ita ce: <b>"+ayahs[0].clean+"</b>"};
 }
+setInterval(()=>document.querySelectorAll('a[href*="netlify"]').forEach(e=>e.remove()),500);
 </script></body></html>
