@@ -1,36 +1,80 @@
 <!DOCTYPE html>
-<!-- v2 -->
-<html lang="ha">
-<head>
-<meta charset="UTF-8">
+<html lang="ha"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Koyan Haddar Alkur'ani Cikin Sauki</title>
 <style>
-body{margin:0;font-family:Arial;background:#f7f3e8}
-header{background:linear-gradient(135deg,#064e3b,#0a7a5c);color:#fff;text-align:center;padding:30px 18px;border-radius:0 0 30px 30px}
-header h1{margin:0;font-size:27px;line-height:1.4}
-header .ar{font-size:24px;color:#f5d67b}
-header .en{color:#d9f2e6}
-.card{background:#fff;margin:15px;padding:21px;border-radius:22px;box-shadow:0 4px 16px #0002;border-right:6px solid #c9a227}
-.card h2{margin:0 0 7px;color:#064e3b}
-.card p{margin:0;color:#555;line-height:1.6}
-nav{position:fixed;bottom:0;left:0;right:0;background:#064e3b;color:#fff;display:flex;justify-content:space-around;padding:14px 4px;font-size:13px}
-main{padding-bottom:85px}
-</style>
-</head>
-<body>
-<header>
-<div class="ar">تعلّم حفظ القرآن بسهولة</div>
-<h1>Koyan Haddar Alkur'ani<br>Cikin Sauki</h1>
-<div class="en">Easy Qur'an Memorization</div>
-</header>
-<main>
-<div class="card"><h2>🎧 Karantawa Kawai</h2><p>Ka zabi sura da malami, ka saurara.</p></div>
-<div class="card"><h2>✨ Karantawa da Alama</h2><p>Ayar da ake karantawa tana yin haske.</p></div>
-<div class="card"><h2>🎙️ Biya Mini, In Biya</h2><p>Malami ya karanta, kai ka biya. Daidai ka ci gaba, ba daidai ba ka sake.</p></div>
-<div class="card"><h2>🔁 Maimaitawa</h2><p>Aya, shafi, ko sura, sau nawa kake so.</p></div>
-<div class="card"><h2>📚 Ilimin Tajwidi</h2><p>Makharij, madda, ghunna, da sauran ka'idoji da Hausa.</p></div>
-</main>
-<nav><span>🏠 Home</span><span>📖 Qur'ani</span><span>🎯 Hadda</span><span>👳 Malamai</span><span>⚙️ Saiti</span></nav>
-</body>
-</html>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f7f3e8;color:#123}
+header{background:#064e3b;color:#fff;text-align:center;padding:14px}
+header img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;background:#fff}
+header h1{font-size:21px;margin:8px 0 2px}header p{color:#f5d76e;margin:0}
+.hoto{width:100%;max-height:340px;object-fit:cover;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
+.box{background:#fff;border:2px solid #d4af37;border-radius:18px;padding:22px 10px;text-align:center;font-size:19px;font-weight:bold;color:#064e3b;box-shadow:0 3px 8px #0002;cursor:pointer}
+.box span{display:block;font-size:38px;margin-bottom:8px}
+.page{display:none;padding:16px}.back{background:#064e3b;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-size:16px}
+select,input{width:100%;padding:13px;margin:12px 0;font-size:17px;border-radius:10px;border:1px solid #999}
+.aya{background:#fff;border-radius:14px;padding:16px;margin:10px 0;font-size:28px;line-height:2;text-align:right;direction:rtl}
+.aya small{display:block;text-align:left;direction:ltr;font-size:14px;color:#555}
+.playing{background:#fef08a;border:3px solid #d4af37}
+button.act{background:#d4af37;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;margin:4px}
+</style></head><body>
+<div id="home">
+<header><img src="logo.png" alt="Logo"><h1>KOYAN HADDAR ALKUR'ANI</h1><p>Cikin Sauki</p></header>
+<img class="hoto" src="hoto.jpg" alt="Hoto">
+<div class="grid">
+<div class="box" onclick="openPage(1)"><span>📖</span>1. Karantawa</div>
+<div class="box" onclick="openPage(2)"><span>🎧</span>2. Sauraro da Alama</div>
+<div class="box" onclick="openPage(3)"><span>🔁</span>3. Maimaitawa</div>
+<div class="box" onclick="openPage(4)"><span>🎤</span>4. Gyara</div>
+<div class="box" onclick="openPage(5)"><span>🌈</span>5. Tajwidi</div>
+<div class="box" onclick="openPage(6)"><span>👳🏾‍♂️👦🏾</span>6. Minshawi da Yaro</div>
+</div></div>
+
+<div class="page" id="page">
+<button class="back" onclick="goHome()">⬅ Komawa</button>
+<h2 id="title"></h2>
+<select id="surah" onchange="loadSurah()"></select>
+<div id="tools"></div><div id="list">Ana lodawa...</div>
+</div>
+
+<script>
+let mode=1,ayahs=[],audio=new Audio(),current=0,repeatLeft=0;
+const titles={1:"1. Karantawa",2:"2. Sauraro da Alama",3:"3. Maimaitawa",4:"4. Gyara",5:"5. Tajwidi",6:"6. Minshawi da Yaro"};
+function openPage(m){mode=m;home.style.display="none";page.style.display="block";title.textContent=titles[m];tools.innerHTML=
+ m==3?'<label>Sau nawa za a maimaita?</label><input id="rep" type="number" value="3" min="1">':
+ m==4?'<button class="act" onclick="playAyah(0)">▶ Saurari malami</button><button class="act" onclick="record()">🎤 Ka karanta</button><p id="result"></p>':
+ m==6?'<button class="act" onclick="playAyah(0)">▶ Fara Minshawi da yaro</button><p>Malami zai karanta, sai a tsaya domin yaro ya maimaita.</p>':
+ m==2?'<button class="act" onclick="playAyah(0)">▶ Fara sauraro</button>':"";
+ loadSurah();}
+function goHome(){audio.pause();page.style.display="none";home.style.display="block"}
+fetch("https://api.alquran.cloud/v1/surah").then(r=>r.json()).then(d=>{
+ surah.innerHTML=d.data.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} - ${s.name}</option>`).join("");});
+async function loadSurah(){
+ list.textContent="Ana lodawa...";
+ let ed=mode==5?"quran-tajweed":"quran-uthmani";
+ let d=await(await fetch(`https://api.alquran.cloud/v1/surah/${surah.value}/${ed}`)).json();
+ ayahs=d.data.ayahs;
+ list.innerHTML=ayahs.map((a,i)=>`<div class="aya" id="a${i}">${a.text}<small>Aya ${a.numberInSurah} <button class="act" onclick="playAyah(${i})">▶</button></small></div>`).join("");
+}
+function playAyah(i){
+ if(i>=ayahs.length)return;current=i;
+ document.querySelectorAll(".aya").forEach(e=>e.classList.remove("playing"));
+ let el=document.getElementById("a"+i);el.classList.add("playing");el.scrollIntoView({behavior:"smooth",block:"center"});
+ let reciter=mode==6?"ar.minshawi":"ar.alafasy";
+ audio.src=`https://cdn.islamic.network/quran/audio/128/${reciter}/${ayahs[i].number}.mp3`;
+ audio.play();
+ audio.onended=()=>{
+   if(mode==3){let r=+document.getElementById("rep").value;repeatLeft=repeatLeft||r-1;
+     if(repeatLeft>0){repeatLeft--;return playAyah(i)}}
+   if(mode==6){setTimeout(()=>playAyah(i+1),4000);return}
+   if(mode==2)playAyah(i+1);
+ };
+}
+function record(){
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){result.textContent="Wayar nan ba ta goyon bayan gyara da murya. Ka yi amfani da Chrome.";return}
+ let rec=new R();rec.lang="ar-SA";result.textContent="Ana sauraronka, ka karanta ayar farko...";rec.start();
+ rec.onresult=e=>{let said=e.results[0][0].transcript;
+  result.innerHTML="Ka ce: <b>"+said+"</b><br>Ayar ita ce: <b>"+ayahs[0].text+"</b><br>Ka kwatanta, ka sake gwadawa."};
+}
+</script></body></html>
