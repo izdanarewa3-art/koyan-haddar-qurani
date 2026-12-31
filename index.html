@@ -33,8 +33,6 @@ select,input{width:100%;padding:13px;margin:8px 0;font-size:17px;border-radius:1
 .ayaBox{padding:10px 6px;font-size:30px;line-height:2.2;text-align:justify;direction:rtl;color:#111}
 .aya{cursor:pointer;border-radius:8px}
 .aya.koreAya{background:#86efac;box-shadow:0 0 0 3px #86efac}
-.kalma{border-bottom:4px solid transparent}
-.kalma.blue{border-bottom:4px solid #2563eb}
 .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:3px double #0284c7;border-radius:50%;color:#075985;font-size:19px;line-height:1;vertical-align:middle;margin:0 4px;background:#e0f2fe}
 button.act{background:#043d2e;color:#e8c766;border:2px double #38bdf8;padding:13px 20px;border-radius:50px;font-weight:bold;font-size:18px;margin:5px}
 button.act2{background:linear-gradient(135deg,#c9a227,#38bdf8);color:#043d2e;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;margin:4px}
@@ -51,26 +49,25 @@ button.act2{background:linear-gradient(135deg,#c9a227,#38bdf8);color:#043d2e;bor
 <div class="box" onclick="openPage(2)"><span>🎧</span>2. Sauraro da Alama</div>
 <div class="box" onclick="openPage(3)"><span>🔁</span>3. Maimaitawa</div>
 <div class="box" onclick="openPage(4)"><span>🎤</span>4. Gyara</div>
-<div class="box" onclick="openPage(5)"><span>⬇️</span>5. Full Offline<br><small>Ayman Swaid</small></div>
+<div class="box" onclick="openPage(5)"><span>⬇️</span>5. Full Offline<br><small>Sudais</small></div>
 <div class="box" onclick="openPage(6)"><span>👳🏾‍♂️👦🏾</span>6. Minshawi da Yaro</div>
 <div class="box" onclick="openPage(7)"><span>⬇️</span>7. Full Offline<br><small>Abdullah Basfar</small></div>
-<div class="box" onclick="openPage(8)"><span>⬇️</span>8. Full Offline<br><small>Shuraim</small></div>
+<div class="box" onclick="openPage(8)"><span>⬇️</span>8. Full Offline<br><small>Mahir Al-Muaiqly</small></div>
 </div></div>
 <div class="page" id="page">
 <button class="back" onclick="history.back()">⬅ Komawa</button>
 <h2 id="title"></h2><div id="tools"></div><div id="list"></div>
 </div>
 <script>
-let mode=1,ayahs=[],audio=new Audio(),timer=null,surahNo=1,surahName="",surahEn="",installPrompt=null,oneAyah=false,played=0,segments={},offCur=0,surahList=[],blobURL=null;
-const titles={1:"1. Qur'an",2:"2. Sauraro da Alama",3:"3. Maimaitawa",4:"4. Gyara",5:"5. Full Offline - Ayman Swaid",6:"6. Minshawi da Yaro",7:"7. Full Offline - Abdullah Basfar",8:"8. Full Offline - Shuraim"};
-const malamai=[["Sudais","Abdurrahmaan_As-Sudais_192kbps",3],["Mahir Al-Muaiqly","MaherAlMuaiqly128kbps",0],["Husari","Husary_128kbps",6],["Alafasy","Alafasy_128kbps",7],["Minshawi","Minshawy_Murattal_128kbps",9],["Shuraim","Saood_ash-Shuraym_128kbps",10],["Ajami","Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net",0],["Hani Ar-Rifai","Hani_Rifai_192kbps",0],["Abdullah Basfar","Abdullah_Basfar_192kbps",0],["Ayman Swaid","Ayman_Sowaid_64kbps",0]];
-const offEd={5:"ar.aymanswoaid",7:"ar.abdullahbasfar",8:"ar.saoodshuraym"};
+let mode=1,ayahs=[],audio=new Audio(),timer=null,surahNo=1,surahName="",surahEn="",installPrompt=null,oneAyah=false,played=0,offCur=0,surahList=[],blobURL=null;
+const titles={1:"1. Qur'an",2:"2. Sauraro da Alama",3:"3. Maimaitawa",4:"4. Gyara",5:"5. Full Offline - Sudais",6:"6. Minshawi da Yaro",7:"7. Full Offline - Abdullah Basfar",8:"8. Full Offline - Mahir Al-Muaiqly"};
+const malamai=[["Sudais","Abdurrahmaan_As-Sudais_192kbps"],["Mahir Al-Muaiqly","MaherAlMuaiqly128kbps"],["Husari","Husary_128kbps"],["Alafasy","Alafasy_128kbps"],["Minshawi","Minshawy_Murattal_128kbps"],["Shuraim","Saood_ash-Shuraym_128kbps"],["Ajami","Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net"],["Hani Ar-Rifai","Hani_Rifai_192kbps"],["Abdullah Basfar","Abdullah_Basfar_192kbps"],["Ayman Swaid","Ayman_Sowaid_64kbps"]];
+const offEd={5:"ar.abdurrahmaansudais",7:"ar.abdullahbasfar",8:"ar.mahermuaiqly"};
 const isOff=()=>mode>=5&&mode!=6;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
 history.replaceState({p:"home"},"");
 window.addEventListener("popstate",()=>{audio.pause();clearInterval(timer);page.style.display="none";home.style.display="block";window.scrollTo(0,0);});
 function installApp(){if(installPrompt)installPrompt.prompt();else alert("Ka danna digo uku ⋮ a sama na Chrome, sannan ka danna Install app / Add to Home screen");}
-/* AJIYEWA OFFLINE: duk abin da aka bude da data */
 async function cFetch(url){let c=await caches.open("koyan-cache"),hit=await c.match(url);
  try{let r=await fetch(url);if(r.ok)c.put(url,r.clone());return r;}catch(e){if(hit)return hit;throw e;}}
 async function cJSON(url){return (await cFetch(url)).json();}
@@ -81,19 +78,24 @@ async function cAudio(url){let c=await caches.open("koyan-cache"),hit=await c.ma
 async function playURL(url){if(blobURL)URL.revokeObjectURL(blobURL);
  blobURL=await cAudio(url);audio.src=blobURL;audio.play();}
 function openPage(m){mode=m;oneAyah=false;history.pushState({p:m},"");home.style.display="none";page.style.display="block";title.textContent=titles[m];window.scrollTo(0,0);
- let zabi=(m==2||m==3)?'<label>Zabi malamin da kake so:</label><select id="malami" onchange="loadSegments()">'+malamai.map(x=>`<option value="${x[1]}|${x[2]}">${x[0]}</option>`).join("")+'</select>':"";
- tools.innerHTML=zabi+(m==1?'<label>Shafi nawa? 1 zuwa 604</label><input id="shafi" type="number" value="1" min="1" max="604" onchange="loadPage()"><button class="act2" onclick="shafiChanza(-1)">⬅ Shafin baya</button><button class="act2" onclick="shafiChanza(1)">Shafi na gaba ➡</button>'
+ let zabi=(m==2||m==3)?'<label>Zabi malamin da kake so:</label><select id="malami">'+malamai.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join("")+'</select>':"";
+ tools.innerHTML=zabi+(m==1?'<label>Zabi surar da kake son karantawa:</label><select id="qsurah" onchange="goSurah()"></select><label>Shafi nawa? 1 zuwa 604</label><input id="shafi" type="number" value="1" min="1" max="604" onchange="loadPage()"><button class="act2" onclick="shafiChanza(-1)">⬅ Shafin baya</button><button class="act2" onclick="shafiChanza(1)">Shafi na gaba ➡</button>'
  :isOff()?'<button class="act" onclick="downloadAll()">⬇ Sauke Full Qur\'an</button><button class="act2" onclick="audio.pause()">⏸ Tsaya</button><p id="result"></p>'
  :'<select id="surah" onchange="loadSurah()"></select>'+(m==3?'<label>Lambar ayar da kake so a maimaita maka:</label><input id="ayaNo" type="number" placeholder="Misali: 5"><label>Sau nawa za a maimaita?</label><input id="rep" type="number" value="2" min="1"><button class="act" onclick="goAyah()">▶ Je ayar nan</button>':"")+(m==4?'<button class="act" onclick="fara(0)">▶ Saurari malami</button><button class="act2" onclick="record()">🎤 Ka karanta</button><p id="result"></p>':'<button class="act" onclick="fara(0)">▶ Fara karantawa</button><button class="act2" onclick="audio.pause()">⏸ Tsaya</button>'));
- if(m==1)loadPage();else if(isOff())buildOffline();else fillSurah();}
+ if(m==1){fillQSurah();loadPage();}else if(isOff())buildOffline();else fillSurah();}
 async function getSurahList(){if(surahList.length)return surahList;
  try{surahList=(await cJSON("https://api.alquran.cloud/v1/surah")).data;}
  catch(e){surahList=Array.from({length:114},(_,i)=>({number:i+1,englishName:"Surah "+(i+1),name:""}));}
  return surahList;}
-async function fillSurah(){let d=await getSurahList();surah.innerHTML=d.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} - ${s.name}</option>`).join("");loadSurah();}
+const surahOptions=d=>d.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} - ${s.name}</option>`).join("");
+async function fillSurah(){surah.innerHTML=surahOptions(await getSurahList());loadSurah();}
+async function fillQSurah(){qsurah.innerHTML=surahOptions(await getSurahList());}
+async function goSurah(){let n=+qsurah.value;
+ try{let d=await cJSON(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`);
+ shafi.value=d.data.ayahs[0].page;loadPage();}
+ catch(e){alert("Babu data, surar nan ba ta ajiyu ba tukuna");}}
 const BISM="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
 function arNum(n){return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}
-function kalmaHTML(text,prefix){return text.split(" ").map((k,j)=>`<span class="kalma" id="${prefix}-${j}">${k}</span>`).join(" ")}
 function rubutaPepa(){
  let head=surahName?`<div class="surahHead"><div class="ar">سورة ${surahName}</div><div class="en">${surahNo}. ${surahEn}</div><div class="kiraa">Kiraa: Hafs an Asim</div></div>`:"";
  ayahs.forEach(a=>{let text=a.text;
@@ -101,33 +103,29 @@ function rubutaPepa(){
   a.clean=text;});
  let bis="",start=0;
  if(surahNo==1&&ayahs[0]&&ayahs[0].numberInSurah==1){
-   bis=`<div class="bismillah"><span class="aya" id="a0" onclick="oneAyah=(mode==3);played=0;playAyah(0)">${kalmaHTML(ayahs[0].clean,"k0")} <span class="num">${arNum(1)}</span></span></div>`;start=1;
+   bis=`<div class="bismillah"><span class="aya" id="a0" onclick="oneAyah=(mode==3);played=0;playAyah(0)">${ayahs[0].clean} <span class="num">${arNum(1)}</span></span></div>`;start=1;
  }else if(surahNo!=9&&ayahs[0]&&ayahs[0].numberInSurah==1){
-   bis=`<div class="bismillah"><span class="aya" id="abis">${kalmaHTML(BISM,"bk")}</span></div>`;
+   bis=`<div class="bismillah"><span class="aya" id="abis">${BISM}</span></div>`;
  }
  let body=ayahs.slice(start).map((a,x)=>{let i=x+start;
-  return `<span class="aya" id="a${i}" onclick="oneAyah=(mode==3);played=0;playAyah(${i})">${kalmaHTML(a.clean,"k"+i)} <span class="num">${arNum(a.numberInSurah)}</span></span> `;}).join("");
+  return `<span class="aya" id="a${i}" onclick="oneAyah=(mode==3);played=0;playAyah(${i})">${a.clean} <span class="num">${arNum(a.numberInSurah)}</span></span> `;}).join("");
  list.innerHTML='<div class="pepa"><div class="zane">'+head+bis+'<div class="ayaBox">'+body+'</div></div></div>';}
 async function loadSurah(){surahNo=+surah.value;list.innerHTML='<p style="color:#fff8e1">Ana lodawa...</p>';
  try{let d=await cJSON(`https://api.alquran.cloud/v1/surah/${surahNo}/quran-uthmani`);
- ayahs=d.data.ayahs;surahName=d.data.name.replace("سورة ","");surahEn=d.data.englishName;rubutaPepa();loadSegments();}
+ ayahs=d.data.ayahs;surahName=d.data.name.replace("سورة ","");surahEn=d.data.englishName;rubutaPepa();}
  catch(e){list.innerHTML='<p style="color:#fff8e1">Babu data, kuma surar nan ba ta ajiyu ba tukuna. Ka bude ta sau daya da data.</p>';}}
 async function loadPage(){let p=Math.min(604,Math.max(1,+shafi.value));shafi.value=p;list.innerHTML='<p style="color:#fff8e1">Ana lodawa...</p>';
  try{let d=await cJSON(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`);
- ayahs=d.data.ayahs;surahNo=ayahs[0].surah.number;surahName=ayahs[0].surah.name.replace("سورة ","");surahEn=ayahs[0].surah.englishName;rubutaPepa();}
+ ayahs=d.data.ayahs;surahNo=ayahs[0].surah.number;surahName=ayahs[0].surah.name.replace("سورة ","");surahEn=ayahs[0].surah.englishName;rubutaPepa();
+ if(window.qsurah)qsurah.value=surahNo;}
  catch(e){list.innerHTML='<p style="color:#fff8e1">Babu data, kuma shafin nan bai ajiyu ba tukuna.</p>';}}
 function shafiChanza(n){shafi.value=+shafi.value+n;loadPage()}
 function pad(n){return String(n).padStart(3,"0")}
-function folder(){return mode==6?"Minshawy_Teacher_128kbps":(mode==2||mode==3)?malami.value.split("|")[0]:"Alafasy_128kbps"}
-async function loadSegments(){segments={};
- let rid=(mode==2||mode==3)&&window.malami?+malami.value.split("|")[1]:mode==6?9:7;
- if(!rid)return;
- try{let d=await cJSON(`https://api.quran.com/api/v4/recitations/${rid}/by_chapter/${surahNo}?segments=true&per_page=300`);
- d.audio_files.forEach(f=>segments[f.verse_key]=f.segments);}catch(e){}}
+function folder(){return mode==6?"Minshawy_Teacher_128kbps":(mode==2||mode==3)?malami.value:"Alafasy_128kbps"}
 function fara(i){oneAyah=false;played=0;
  if(surahNo!=1&&surahNo!=9&&ayahs[i]&&ayahs[i].numberInSurah==1){
    playURL(`https://everyayah.com/data/${folder()}/001001.mp3`);
-   alama("abis","bk",BISM.split(" "),null);
+   alama("abis");
    audio.onended=()=>playAyah(i);
  }else playAyah(i);}
 function goAyah(){let n=+ayaNo.value;let i=ayahs.findIndex(a=>a.numberInSurah==n);if(i<0){alert("Babu aya mai lamba "+n+" a surar nan");return}oneAyah=true;played=0;playAyah(i);}
@@ -135,28 +133,18 @@ function playAyah(i){if(mode==1||isOff()||i>=ayahs.length)return;
  let el=document.getElementById("a"+i);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
  let s=ayahs[i].surah?ayahs[i].surah.number:surahNo;
  playURL(`https://everyayah.com/data/${folder()}/${pad(s)}${pad(ayahs[i].numberInSurah)}.mp3`);
- alama("a"+i,"k"+i,(ayahs[i].clean||ayahs[i].text).split(" "),segments[s+":"+ayahs[i].numberInSurah]);
+ alama("a"+i);
  audio.onended=()=>{clearInterval(timer);played++;
    if(mode==3){let r=Math.max(1,+rep.value||1);if(played<r)return playAyah(i);played=0;if(oneAyah)return;}
    if(mode!=4)playAyah(i+1);};}
-/* ALAMA: aya kore gaba daya, layin blue yana bin kalma.
-   Mode 6: sau biyu, na Minshawi sannan na yaro. */
-function alama(ayaId,prefix,kalmomi,seg){clearInterval(timer);
+function alama(ayaId){clearInterval(timer);
  document.querySelectorAll(".koreAya").forEach(e=>e.classList.remove("koreAya"));
- document.querySelectorAll(".kalma.blue").forEach(e=>e.classList.remove("blue"));
- let el=document.getElementById(ayaId);if(el)el.classList.add("koreAya");
- let nauyi=kalmomi.map(k=>k.replace(/[ً-ٰٟ]/g,"").length+2),jimla=nauyi.reduce((a,b)=>a+b,0);
- timer=setInterval(()=>{if(!audio.duration)return;
-  let dur=audio.duration,t=audio.currentTime;
-  if(mode==6){let half=dur/2;t=t<half?t:t-half;dur=half;}
-  let w=-1;
-  if(seg&&seg.length&&mode!=6){let ms=t*1000;
-   let f=seg.find(x=>ms>=x[1]&&ms<x[2])||seg.filter(x=>x[1]<=ms).pop();if(f)w=f[0]-1;}
-  else{let target=t/dur*jimla,acc=0;
-   for(let j=0;j<kalmomi.length;j++){acc+=nauyi[j];if(target<acc){w=j;break}}}
-  kalmomi.forEach((_,j)=>{let e=document.getElementById(prefix+"-"+j);
-   if(e)e.classList.toggle("blue",j==w)});},80);}
-/* FULL OFFLINE: 5 Ayman, 7 Basfar, 8 Shuraim */
+ let el=document.getElementById(ayaId);if(!el)return;el.classList.add("koreAya");
+ if(mode==6){let naBiyu=false;
+  timer=setInterval(()=>{if(!audio.duration)return;
+   if(!naBiyu&&audio.currentTime>=audio.duration/2){naBiyu=true;
+    el.classList.remove("koreAya");
+    setTimeout(()=>el.classList.add("koreAya"),350);}},100);}}
 const offURL=n=>`https://cdn.islamic.network/quran/audio-surah/128/${offEd[mode]}/${n}.mp3`;
 async function buildOffline(){let d=await getSurahList();
  list.innerHTML=d.map(s=>`<div class="off" id="off${s.number}"><span>${s.number}. ${s.englishName}</span><span id="st${s.number}"></span><button class="act2" onclick="playOffline(${s.number})">▶ Ji</button></div>`).join("");
