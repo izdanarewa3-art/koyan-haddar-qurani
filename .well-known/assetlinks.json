@@ -1,1 +1,1 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"app.netlify.koyan_haddar_qurani.twa","sha256_cert_fingerprints":["45:8D:85:47:D6:CA:7C:98:B8:A1:2E:05:5B:1A:15:CE:5B:23:07:E3:1D:9D:4E:34:B6:A6:B2:7F:B6:81:76:EE"]}}]
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"dev.pages.koyan_haddar_qurani.twa","sha256_cert_fingerprints":["C6:16:F8:25:2E:F9:D4:82:9D:EC:9C:C7:D3:F7:EF:FA:D2:A0:F4:D0:E8:E9:26:4A:B4:81:CB:9A:A5:E3:2F:9C"]}}]
