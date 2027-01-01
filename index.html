@@ -49,10 +49,10 @@ button.act2{background:linear-gradient(135deg,#c9a227,#38bdf8);color:#043d2e;bor
 <div class="box" onclick="openPage(2)"><span>🎧</span>2. Sauraro da Alama</div>
 <div class="box" onclick="openPage(3)"><span>🔁</span>3. Maimaitawa</div>
 <div class="box" onclick="openPage(4)"><span>🎤</span>4. Gyara</div>
-<div class="box" onclick="openPage(5)"><span>⬇️</span>5. Full Offline<br><small>Alafasy</small></div>
+<div class="box" onclick="openPage(5)"><span>⬇️</span>5. Full Offline<br><small>Sudais</small></div>
 <div class="box" onclick="openPage(6)"><span>👳🏾‍♂️👦🏾</span>6. Minshawi da Yaro</div>
 <div class="box" onclick="openPage(7)"><span>⬇️</span>7. Full Offline<br><small>Abdullah Basfar</small></div>
-<div class="box" onclick="openPage(8)"><span>⬇️</span>8. Full Offline<br><small>Hani Ar-Rifai</small></div>
+<div class="box" onclick="openPage(8)"><span>⬇️</span>8. Full Offline<br><small>Mahir Al-Muaiqly</small></div>
 </div></div>
 <div class="page" id="page">
 <button class="back" onclick="history.back()">⬅ Komawa</button>
@@ -60,8 +60,9 @@ button.act2{background:linear-gradient(135deg,#c9a227,#38bdf8);color:#043d2e;bor
 </div>
 <script>
 let mode=1,ayahs=[],audio=new Audio(),timer=null,surahNo=1,surahName="",surahEn="",installPrompt=null,oneAyah=false,played=0,offCur=0,surahList=[],blobURL=null;
-const titles={1:"1. Qur'an",2:"2. Sauraro da Alama",3:"3. Maimaitawa",4:"4. Gyara",5:"5. Full Offline - Alafasy",6:"6. Minshawi da Yaro",7:"7. Full Offline - Abdullah Basfar",8:"8. Full Offline - Hani Ar-Rifai"};
+const titles={1:"1. Qur'an",2:"2. Sauraro da Alama",3:"3. Maimaitawa",4:"4. Gyara",5:"5. Full Offline - Sudais",6:"6. Minshawi da Yaro",7:"7. Full Offline - Abdullah Basfar",8:"8. Full Offline - Mahir Al-Muaiqly"};
 const malamai=[["Sudais","Abdurrahmaan_As-Sudais_192kbps"],["Mahir Al-Muaiqly","MaherAlMuaiqly128kbps"],["Husari","Husary_128kbps"],["Alafasy","Alafasy_128kbps"],["Minshawi","Minshawy_Murattal_128kbps"],["Shuraim","Saood_ash-Shuraym_128kbps"],["Ajami","Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net"],["Hani Ar-Rifai","Hani_Rifai_192kbps"],["Abdullah Basfar","Abdullah_Basfar_192kbps"],["Ayman Swaid","Ayman_Sowaid_64kbps"]];
+const offEd={5:"ar.abdurrahmaansudais",7:"ar.abdullahbasfar",8:"ar.mahermuaiqly"};
 const isOff=()=>mode>=5&&mode!=6;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
 history.replaceState({p:"home"},"");
@@ -144,8 +145,7 @@ function alama(ayaId){clearInterval(timer);
    if(!naBiyu&&audio.currentTime>=audio.duration/2){naBiyu=true;
     el.classList.remove("koreAya");
     setTimeout(()=>el.classList.add("koreAya"),350);}},100);}}
-const offBase={5:"https://server8.mp3quran.net/afs/",7:"https://cdn.islamic.network/quran/audio-surah/128/ar.abdullahbasfar/",8:"https://server8.mp3quran.net/hani/"};
-const offURL=n=>offBase[mode]+(mode==7?n:pad(n))+".mp3";
+const offURL=n=>`https://cdn.islamic.network/quran/audio-surah/128/${offEd[mode]}/${n}.mp3`;
 async function buildOffline(){let d=await getSurahList();
  list.innerHTML=d.map(s=>`<div class="off" id="off${s.number}"><span>${s.number}. ${s.englishName}</span><span id="st${s.number}"></span><button class="act2" onclick="playOffline(${s.number})">▶ Ji</button></div>`).join("");
  refreshStatus();}
