@@ -67,7 +67,7 @@ const isOff=()=>mode>=6;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
 history.replaceState({p:"home"},"");
 window.addEventListener("popstate",()=>{audio.pause();clearInterval(timer);page.style.display="none";home.style.display="block";window.scrollTo(0,0);});
-const APK="https://github.com/izdanarewa3-art/koyan-haddar-qurani/releases/download/v1.0/Koyan.Haddar.Alkur.ani.apk";
+const APK="https://github.com/izdanarewa3-art/koyan-haddar-qurani/releases/download/v1.0/Haddar.Qur.ani.apk";
 if(matchMedia("(display-mode: standalone)").matches||document.referrer.startsWith("android-app://"))install.style.display="none";
 function installApp(){if(/Android/i.test(navigator.userAgent)){location.href=APK;}else if(installPrompt)installPrompt.prompt();else alert("Ka danna digo uku ⋮ a sama na Chrome, sannan ka danna Install app / Add to Home screen");}
 async function cFetch(url){let c=await caches.open("koyan-cache"),hit=await c.match(url);
