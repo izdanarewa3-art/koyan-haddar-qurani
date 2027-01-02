@@ -23,10 +23,11 @@ header h1{font-size:21px;margin:8px 0 2px;color:#e8c766}header p{margin:0}
 .page{display:none;padding:14px}.back{background:linear-gradient(135deg,#c9a227,#38bdf8);color:#043d2e;border:0;padding:11px 18px;border-radius:10px;font-size:16px;font-weight:bold}
 h2{color:#e8c766}label{font-weight:bold;color:#fff8e1;display:block;margin-top:10px}
 select,input{width:100%;padding:13px;margin:8px 0;font-size:17px;border-radius:10px;border:2px solid #c9a227;background:#fff8e1}
-/* ===== SHAFIN MUSHAF IRIN NA TAKARDA ===== */
 .pepa{background:#fdf6d8;background-image:radial-gradient(#e8d9a833 1px,transparent 2px);background-size:14px 14px;border:3px solid #b91c1c;border-radius:4px;padding:6px;margin:12px 0;box-shadow:0 0 0 3px #fdf6d8,0 0 0 5px #b91c1c,0 6px 18px #0008}
 .zane{border:2px solid #b91c1c;outline:5px double #d97706;outline-offset:-9px;padding:16px 14px 10px;background:#fffdf0}
-.sama{display:flex;justify-content:space-between;direction:rtl;font-family:'Scheherazade New',serif;font-size:20px;color:#7f1d1d;border-bottom:2px double #b91c1c;padding-bottom:4px;margin-bottom:8px}
+.sama{display:flex;justify-content:space-between;align-items:center;direction:rtl;font-family:'Scheherazade New',serif;font-size:20px;color:#7f1d1d;border-bottom:2px double #b91c1c;padding-bottom:6px;margin-bottom:8px}
+.pgbtn{background:#7f1d1d;color:#fef3c7;border:2px double #d97706;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:bold;cursor:pointer;flex:none}
+.pgbtn:disabled{opacity:.3}
 .surahHead{background:linear-gradient(160deg,#fef3c7,#fde68a);border:3px double #b91c1c;border-radius:10px;text-align:center;padding:8px;margin:10px 0}
 .surahHead .ar{font-family:'Scheherazade New',serif;color:#7f1d1d;font-size:34px;line-height:1.6}
 .surahHead .en{color:#0b2a4a;font-size:17px;font-weight:bold;direction:ltr}
@@ -36,7 +37,7 @@ select,input{width:100%;padding:13px;margin:8px 0;font-size:17px;border-radius:1
 .aya{cursor:pointer;border-radius:8px}
 .aya.koreAya{background:#86efac;box-shadow:0 0 0 3px #86efac}
 .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 3px;border:3px double #b91c1c;border-radius:50%;color:#7f1d1d;font-family:'Scheherazade New',serif;font-size:19px;line-height:1;vertical-align:middle;margin:0 4px;background:#fef3c7}
-.kasa{text-align:center;font-family:'Scheherazade New',serif;font-size:22px;color:#7f1d1d;border-top:2px double #b91c1c;padding-top:4px;margin-top:8px}
+.kasa{display:flex;justify-content:space-between;align-items:center;font-family:'Scheherazade New',serif;font-size:22px;color:#7f1d1d;border-top:2px double #b91c1c;padding-top:6px;margin-top:8px}
 button.act{background:#043d2e;color:#e8c766;border:2px double #38bdf8;padding:13px 20px;border-radius:50px;font-weight:bold;font-size:18px;margin:5px}
 button.act2{background:linear-gradient(135deg,#c9a227,#38bdf8);color:#043d2e;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;margin:4px}
 #result{color:#fff8e1}
@@ -62,7 +63,7 @@ button.act2{background:linear-gradient(135deg,#c9a227,#38bdf8);color:#043d2e;bor
 <h2 id="title"></h2><div id="tools"></div><div id="list"></div>
 </div>
 <script>
-let mode=1,ayahs=[],audio=new Audio(),timer=null,surahNo=1,surahName="",surahEn="",installPrompt=null,oneAyah=false,played=0,offCur=0,surahList=[],blobURL=null,shafiNo=0,juzNo=0;
+let mode=1,ayahs=[],allAyahs=[],pageList=[],curPg=0,audio=new Audio(),timer=null,surahNo=1,installPrompt=null,oneAyah=false,played=0,offCur=0,surahList=[],blobURL=null,shafiNo=0,juzNo=0;
 const titles={1:"1. Qur'an",2:"2. Sauraro da Alama",3:"3. Maimaitawa",4:"4. Gyara",5:"5. Minshawi da Yaro",6:"6. Full Offline - Abdullah Basfar",7:"7. Full Offline - Alafasy",8:"8. Full Offline - Abdul Basit"};
 const malamai=[["Sudais","Abdurrahmaan_As-Sudais_192kbps"],["Mahir Al-Muaiqly","MaherAlMuaiqly128kbps"],["Husari","Husary_128kbps"],["Alafasy","Alafasy_128kbps"],["Minshawi","Minshawy_Murattal_128kbps"],["Shuraim","Saood_ash-Shuraym_128kbps"],["Ajami","Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net"],["Hani Ar-Rifai","Hani_Rifai_192kbps"],["Abdullah Basfar","Abdullah_Basfar_192kbps"],["Ayman Swaid","Ayman_Sowaid_64kbps"]];
 const offEd={6:"ar.abdullahbasfar",7:"ar.alafasy",8:"ar.abdulbasitmurattal"};
@@ -73,7 +74,7 @@ window.addEventListener("popstate",()=>{audio.pause();clearInterval(timer);page.
 const APK="https://github.com/izdanarewa3-art/koyan-haddar-qurani/releases/download/v1.0/Haddar.Qur.ani.apk";
 if(matchMedia("(display-mode: standalone)").matches||document.referrer.startsWith("android-app://"))install.style.display="none";
 function installApp(){if(/Android/i.test(navigator.userAgent)){location.href=APK;}else if(installPrompt)installPrompt.prompt();else alert("Ka danna digo uku ⋮ a sama na Chrome, sannan ka danna Install app / Add to Home screen");}
-async function cFetch(url){let c=await caches.open("koyan-cache-v2"),hit=await c.match(url);
+async function cFetch(url){let c=await caches.open("koyan-cache-v3"),hit=await c.match(url);
  if(hit)return hit;
  let r=await fetch(url);if(r.ok)c.put(url,r.clone());return r;}
 async function cJSON(url){return (await cFetch(url)).json();}
@@ -98,6 +99,10 @@ async function fillQSurah(){qsurah.innerHTML=surahOptions(await getSurahList());
 const QAPI="https://api.quran.com/api/v4";
 function mapVerses(d){return d.verses.map(v=>{let p=v.verse_key.split(":").map(Number);
  return {text:v.text_indopak,numberInSurah:p[1],page:v.page_number,juz:v.juz_number,surah:{number:p[0]}};});}
+async function fetchChapter(n){let out=[],p=1,total=1;
+ while(p<=total){let d=await cJSON(`${QAPI}/verses/by_chapter/${n}?per_page=50&page=${p}&fields=text_indopak,verse_key,page_number,juz_number`);
+  out=out.concat(mapVerses(d));total=d.pagination.total_pages;p++;}
+ return out;}
 async function goSurah(){let n=+qsurah.value;
  try{let d=await cJSON(`${QAPI}/verses/by_chapter/${n}?per_page=1&fields=text_indopak,verse_key,page_number,juz_number`);
  shafi.value=d.verses[0].page_number;loadPage();}
@@ -107,55 +112,68 @@ function arNum(n){return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}
 function surahInfo(n){return surahList.find(s=>s.number==n)||{name:"",englishName:"Surah "+n};}
 function headHTML(n){let s=surahInfo(n);
  return `<div class="surahHead"><div class="ar">سورة ${s.name.replace("سورة ","")}</div><div class="en">${n}. ${s.englishName}</div><div class="kiraa">Kiraa: Hafs an Asim</div></div>`;}
+function pageChanza(n){audio.pause();clearInterval(timer);
+ if(mode==1){shafiChanza(n);return;}
+ let i=curPg+n;if(i<0||i>=pageList.length)return;showPage(i);}
+function navHTML(){
+ let baya=mode==1?shafiNo<=1:curPg<=0;
+ let gaba=mode==1?shafiNo>=604:curPg>=pageList.length-1;
+ return `<button class="pgbtn" onclick="pageChanza(1)" ${gaba?"disabled":""} title="Shafi na gaba">➡</button><span>الجزء ${arNum(juzNo)} &nbsp; سورة ${surahInfo(surahNo).name.replace("سورة ","")}</span><button class="pgbtn" onclick="pageChanza(-1)" ${baya?"disabled":""} title="Shafin baya">⬅</button>`;}
 function rubutaPepa(){
  ayahs.forEach(a=>{let text=a.text.trim();
   if(a.numberInSurah==1&&a.surah.number!=1&&a.surah.number!=9&&text.startsWith("بِسْمِ"))text=text.split(/\s+/).slice(4).join(" ");
   a.clean=text;});
- let sama=shafiNo?`<div class="sama"><span>الجزء ${arNum(juzNo)}</span><span>سورة ${surahInfo(surahNo).name.replace("سورة ","")}</span></div>`:"";
- let body="",buɗe=false;
+ let body="",bude=false;
  ayahs.forEach((a,i)=>{
   if(a.numberInSurah==1){
-   if(buɗe)body+='</div>';
+   if(bude)body+='</div>';
    body+=headHTML(a.surah.number);
    if(a.surah.number!=9)body+=`<div class="bismillah"><span class="aya" id="${i==0?"abis":"abis"+i}">${a.surah.number==1?a.clean+" <span class=\"num\">"+arNum(1)+"</span>":BISM}</span></div>`;
-   body+='<div class="ayaBox">';buɗe=true;
+   body+='<div class="ayaBox">';bude=true;
    if(a.surah.number==1)return;
   }
-  if(!buɗe){body+='<div class="ayaBox">';buɗe=true;}
+  if(!bude){body+='<div class="ayaBox">';bude=true;}
   body+=`<span class="aya" id="a${i}" onclick="oneAyah=(mode==3);played=0;playAyah(${i})">${a.clean} <span class="num">${arNum(a.numberInSurah)}</span></span> `;
  });
- if(buɗe)body+='</div>';
- let kasa=shafiNo?`<div class="kasa">﴿ ${arNum(shafiNo)} ﴾</div>`:"";
- list.innerHTML='<div class="pepa"><div class="zane">'+sama+body+kasa+'</div></div>';}
-async function loadSurah(){surahNo=+surah.value;shafiNo=0;list.innerHTML='<p style="color:#fff8e1">Ana lodawa...</p>';
- try{await getSurahList();
- let d=await cJSON(`${QAPI}/verses/by_chapter/${surahNo}?per_page=300&fields=text_indopak,verse_key,page_number,juz_number`);
- ayahs=mapVerses(d);juzNo=ayahs[0].juz;rubutaPepa();}
+ if(bude)body+='</div>';
+ list.innerHTML='<div class="pepa" id="pepa"><div class="zane"><div class="sama">'+navHTML()+'</div>'+body+'<div class="kasa">'+navHTML().replace(/الجزء[^<]*/,"﴿ "+arNum(shafiNo)+" ﴾")+'</div></div></div>';}
+function showPage(i){curPg=i;shafiNo=pageList[i];
+ ayahs=allAyahs.filter(a=>a.page==shafiNo);
+ juzNo=ayahs[0].juz;surahNo=ayahs[0].surah.number;rubutaPepa();
+ let el=document.getElementById("pepa");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+async function loadSurah(){surahNo=+surah.value;list.innerHTML='<p style="color:#fff8e1">Ana lodawa...</p>';
+ try{await getSurahList();allAyahs=await fetchChapter(surahNo);
+ pageList=[...new Set(allAyahs.map(a=>a.page))];showPage(0);}
  catch(e){list.innerHTML='<p style="color:#fff8e1">Babu data, kuma surar nan ba ta ajiyu ba tukuna. Ka bude ta sau daya da data.</p>';}}
 async function loadPage(){let p=Math.min(604,Math.max(1,+shafi.value));shafi.value=p;list.innerHTML='<p style="color:#fff8e1">Ana lodawa...</p>';
  try{await getSurahList();
  let d=await cJSON(`${QAPI}/verses/by_page/${p}?per_page=50&fields=text_indopak,verse_key,page_number,juz_number`);
- ayahs=mapVerses(d);shafiNo=p;juzNo=ayahs[0].juz;surahNo=ayahs[0].surah.number;rubutaPepa();
+ ayahs=mapVerses(d);allAyahs=ayahs;pageList=[p];curPg=0;shafiNo=p;juzNo=ayahs[0].juz;surahNo=ayahs[0].surah.number;rubutaPepa();
  if(window.qsurah)qsurah.value=surahNo;}
  catch(e){list.innerHTML='<p style="color:#fff8e1">Babu data, kuma shafin nan bai ajiyu ba tukuna.</p>';}}
 function shafiChanza(n){shafi.value=+shafi.value+n;loadPage()}
 function pad(n){return String(n).padStart(3,"0")}
 function folder(){return mode==5?"Minshawy_Teacher_128kbps":(mode==2||mode==3)?malami.value:"Alafasy_128kbps"}
 function fara(i){oneAyah=false;played=0;
- if(surahNo!=1&&surahNo!=9&&ayahs[i]&&ayahs[i].numberInSurah==1){
+ if(ayahs[i]&&ayahs[i].numberInSurah==1&&ayahs[i].surah.number!=1&&ayahs[i].surah.number!=9){
    playURL(`https://everyayah.com/data/${folder()}/001001.mp3`);
    alama("abis");
    audio.onended=()=>playAyah(i);
  }else playAyah(i);}
-function goAyah(){let n=+ayaNo.value;let i=ayahs.findIndex(a=>a.numberInSurah==n);if(i<0){alert("Babu aya mai lamba "+n+" a surar nan");return}oneAyah=true;played=0;playAyah(i);}
+function goAyah(){let n=+ayaNo.value;let a=allAyahs.find(x=>x.numberInSurah==n);
+ if(!a){alert("Babu aya mai lamba "+n+" a surar nan");return}
+ showPage(pageList.indexOf(a.page));
+ oneAyah=true;played=0;playAyah(ayahs.findIndex(x=>x.numberInSurah==n));}
 function playAyah(i){if(mode==1||isOff()||i>=ayahs.length)return;
  let el=document.getElementById("a"+i);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
- let s=ayahs[i].surah?ayahs[i].surah.number:surahNo;
+ let s=ayahs[i].surah.number;
  playURL(`https://everyayah.com/data/${folder()}/${pad(s)}${pad(ayahs[i].numberInSurah)}.mp3`);
  alama("a"+i);
  audio.onended=()=>{clearInterval(timer);played++;
    if(mode==3){let r=Math.max(1,+rep.value||1);if(played<r)return playAyah(i);played=0;if(oneAyah)return;}
-   if(mode!=4)playAyah(i+1);};}
+   if(mode==4)return;
+   if(i+1<ayahs.length)playAyah(i+1);
+   else if(curPg<pageList.length-1){showPage(curPg+1);playAyah(0);}};}
 function alama(ayaId){clearInterval(timer);
  document.querySelectorAll(".koreAya").forEach(e=>e.classList.remove("koreAya"));
  let el=document.getElementById(ayaId);if(!el)return;el.classList.add("koreAya");
