@@ -25,7 +25,7 @@ h2{color:#e8c766}label{font-weight:bold;color:#fff8e1;display:block;margin-top:1
 select,input{width:100%;padding:13px;margin:8px 0;font-size:17px;border-radius:10px;border:2px solid #c9a227;background:#fff8e1}
 .pepa{background:#fdf6d8;background-image:radial-gradient(#e8d9a833 1px,transparent 2px);background-size:14px 14px;border:3px solid #b91c1c;border-radius:4px;padding:6px;margin:12px 0;box-shadow:0 0 0 3px #fdf6d8,0 0 0 5px #b91c1c,0 6px 18px #0008}
 .zane{border:2px solid #b91c1c;outline:5px double #d97706;outline-offset:-9px;padding:16px 14px 10px;background:#fffdf0}
-.sama{display:flex;justify-content:space-between;align-items:center;direction:rtl;font-family:'Scheherazade New',serif;font-size:20px;color:#7f1d1d;border-bottom:2px double #b91c1c;padding-bottom:6px;margin-bottom:8px}
+.sama{display:flex;justify-content:space-between;align-items:center;direction:rtl;font-family:'Scheherazade New',serif;font-size:18px;white-space:nowrap;color:#7f1d1d;border-bottom:2px double #b91c1c;padding-bottom:6px;margin-bottom:8px}
 .pgbtn{background:#7f1d1d;color:#fef3c7;border:2px double #d97706;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:bold;cursor:pointer;flex:none}
 .pgbtn:disabled{opacity:.3}
 .surahHead{background:linear-gradient(160deg,#fef3c7,#fde68a);border:3px double #b91c1c;border-radius:10px;text-align:center;padding:8px;margin:10px 0}
@@ -106,15 +106,16 @@ async function goSurah(){let n=+qsurah.value;
 const BISM="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
 function arNum(n){return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}
 function surahInfo(n){return surahList.find(s=>s.number==n)||{name:"",englishName:"Surah "+n};}
+function surahAr(n){return surahInfo(n).name.split(/\s+/).slice(1).join(" ");}
 function headHTML(n){let s=surahInfo(n);
- return `<div class="surahHead"><div class="ar">سورة ${s.name.replace("سورة ","")}</div><div class="en">${n}. ${s.englishName}</div><div class="kiraa">Kiraa: Hafs an Asim</div></div>`;}
+ return `<div class="surahHead"><div class="ar">سورة ${surahAr(n)}</div><div class="en">${n}. ${s.englishName}</div><div class="kiraa">Kiraa: Hafs an Asim</div></div>`;}
 function pageChanza(n){audio.pause();clearInterval(timer);
  if(mode==1){shafiChanza(n);return;}
  let i=curPg+n;if(i<0||i>=pageList.length)return;showPage(i);}
 function navHTML(){
  let baya=mode==1?shafiNo<=1:curPg<=0;
  let gaba=mode==1?shafiNo>=604:curPg>=pageList.length-1;
- return `<button class="pgbtn" onclick="pageChanza(1)" ${gaba?"disabled":""} title="Shafi na gaba">➡</button><span>الجزء ${arNum(juzNo)} &nbsp; سورة ${surahInfo(surahNo).name.replace("سورة ","")}</span><button class="pgbtn" onclick="pageChanza(-1)" ${baya?"disabled":""} title="Shafin baya">⬅</button>`;}
+ return `<button class="pgbtn" onclick="pageChanza(1)" ${gaba?"disabled":""} title="Shafi na gaba">➡</button><span>الجزء ${arNum(juzNo)} &nbsp; سورة ${surahAr(surahNo)}</span><button class="pgbtn" onclick="pageChanza(-1)" ${baya?"disabled":""} title="Shafin baya">⬅</button>`;}
 function rubutaPepa(){
  ayahs.forEach(a=>{let text=a.text.trim();
   if(a.numberInSurah==1&&a.surah.number!=1&&a.surah.number!=9&&text.startsWith("بِسْمِ"))text=text.split(/\s+/).slice(4).join(" ");
@@ -137,7 +138,7 @@ function rubutaPepa(){
 function fitPepa(){let p=document.getElementById("pepa");if(!p)return;
  let boxes=p.querySelectorAll(".ayaBox"),size=30;
  boxes.forEach(b=>b.style.fontSize=size+"px");
- while(p.offsetHeight>window.innerHeight-16&&size>15){
+ while(p.offsetHeight>window.innerHeight-230&&size>15){
   size--;boxes.forEach(b=>b.style.fontSize=size+"px");}}
 function showPage(i){curPg=i;shafiNo=pageList[i];
  ayahs=allAyahs.filter(a=>a.page==shafiNo);
